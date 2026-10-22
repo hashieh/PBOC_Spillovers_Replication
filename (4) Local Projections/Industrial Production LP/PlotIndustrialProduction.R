@@ -6,9 +6,9 @@ library(ggthemes)
 library(dplyr)
 library(here)
 
-here::i_am("Local Projections/Industrial Production LP/PlotIndustrialProduction.R")
+here::i_am("(4) Local Projections/Industrial Production LP/PlotIndustrialProduction.R")
 
-data_dir <- here::here("Local Projections", "Industrial Production LP")
+data_dir <- here::here("(4) Local Projections", "Industrial Production LP")
 figure_dir <- here::here("Figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 

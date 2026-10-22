@@ -19,11 +19,11 @@ library(ggplot2)
 library(ggthemes)
 rm(list = ls())
 
-here::i_am("HetSAR/Table 4 Initial/PanelRegression_Table4.R")
+here::i_am("(3) HetSAR/Table 4 Initial/PanelRegression_Table4.R")
 
 #Import in Returns Data
 returns <- read.csv(
-  here("HetSAR", "Table 4 Initial", "CountryIndustryReturns_Full_Win99.csv"),
+  here("(3) HetSAR", "Table 4 Initial", "CountryIndustryReturns_Full_Win99.csv"),
   header = TRUE
 )
 names(returns)
@@ -47,7 +47,7 @@ returns <- returns %>%
 
 
 newfactors = read_excel(
-  here("Chinese MP Shocks", "PBOC_Factors.xlsx"),
+  here("(1) Chinese MP Shocks", "PBOC_Factors.xlsx"),
   sheet = "Monthly_Factors"
 )
 newfactors <- newfactors %>%
@@ -390,7 +390,7 @@ table_output <- data.frame(
 )
 
 output_file <- here(
-  "HetSAR",
+  "(3) HetSAR",
   "Table 4 Initial",
   "Table4_BaselineRegressionResults.csv"
 )

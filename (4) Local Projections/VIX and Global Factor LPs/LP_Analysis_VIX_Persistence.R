@@ -1,31 +1,31 @@
-# Plot the monthly Global Factor local projection.
+# Plot the VIX persistence local projection.
 
 library(ggplot2)
 library(ggthemes)
 library(here)
 
-here::i_am("Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_GlobalFactor.R")
+here::i_am("(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_VIX_Persistence.R")
 
-data_dir <- here::here("Local Projections", "VIX and Global Factor LPs")
+data_dir <- here::here("(4) Local Projections", "VIX and Global Factor LPs")
 figure_dir <- here::here("Figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 
-matlab_gf_csv <- file.path(data_dir, "LP_IRF_monthly_GlobalFactor_matlab.csv")
-if (!file.exists(matlab_gf_csv)) {
+matlab_persist_csv <- file.path(data_dir, "LP_IRF_VIX_persistence_matlab.csv")
+if (!file.exists(matlab_persist_csv)) {
   stop(
-    "Missing ", matlab_gf_csv, " -- run GlobalFactorLP_Monthly.m first, then ",
+    "Missing ", matlab_persist_csv, " -- run VIXLP_Persistence.m first, then ",
     "re-source this script."
   )
 }
 
-irf_data <- read.csv(matlab_gf_csv)
+irf_data <- read.csv(matlab_persist_csv)
 required_cols <- c("horizon", "beta", "lower", "upper", "shock")
 missing_cols <- setdiff(required_cols, names(irf_data))
 if (length(missing_cols) > 0) {
-  stop("LP_IRF_monthly_GlobalFactor_matlab.csv is missing: ", paste(missing_cols, collapse = ", "))
+  stop("LP_IRF_VIX_persistence_matlab.csv is missing: ", paste(missing_cols, collapse = ", "))
 }
 
-plot_monthly_irfs <- function(irf_data, plot_title, y_label, panel_labels) {
+plot_vix_persistence_irfs <- function(irf_data, plot_title, panel_labels) {
   plot_data <- irf_data
   plot_data$panel <- factor(
     panel_labels[plot_data$shock],
@@ -44,8 +44,8 @@ plot_monthly_irfs <- function(irf_data, plot_title, y_label, panel_labels) {
     ) +
     labs(
       title = plot_title,
-      x = "Horizon",
-      y = y_label
+      x = "Days Since Announcement",
+      y = "VIX Points"
     ) +
     theme_fivethirtyeight() +
     theme(
@@ -58,26 +58,29 @@ plot_monthly_irfs <- function(irf_data, plot_title, y_label, panel_labels) {
     )
 }
 
+sd_data <- irf_data
+sd_data$beta  <- sd_data$beta  * sd_data$shock_sd
+sd_data$lower <- sd_data$lower * sd_data$shock_sd
+sd_data$upper <- sd_data$upper * sd_data$shock_sd
 
 panel_labels_1sd <- c(
-  Target = "Response of Global Factor to a 1SD Target Shock",
-  Path   = "Response of Global Factor to a 1SD Path Shock"
+  Target = "Response of VIX to a 1SD Target Shock",
+  Path   = "Response of VIX to a 1SD Path Shock"
 )
 
-gf_plot <- plot_monthly_irfs(
-  irf_data,
-  plot_title = "Monthly Global Factor Response",
-  y_label = "Global Factor (Std. Dev.)",
+sd_plot <- plot_vix_persistence_irfs(
+  sd_data,
+  plot_title = "Daily VIX Response",
   panel_labels = panel_labels_1sd
 )
 
 ggsave(
-  file.path(figure_dir, "Figure_15.png"),
-  gf_plot,
+  file.path(figure_dir, "Figure_14.png"),
+  sd_plot,
   dpi = 600,
   width = 12,
   height = 6,
   units = "in"
 )
 
-cat("Wrote Figure_15.png (1-SD shock, from MATLAB export)\n")
+cat("Wrote Figure_14.png (1-SD scaled)\n")

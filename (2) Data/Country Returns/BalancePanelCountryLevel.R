@@ -6,11 +6,11 @@ suppressPackageStartupMessages({
   library(robustHD)
 })
 
-here::i_am("Data/Country Returns/BalancePanelCountryLevel.R")
+here::i_am("(2) Data/Country Returns/BalancePanelCountryLevel.R")
 
-data_dir <- here::here("Data", "Country Returns")
-factor_file <- here::here("Chinese MP Shocks", "PBOC_Factors.xlsx")
-output_dir <- here::here("HetSAR", "Country Level")
+data_dir <- here::here("(2) Data", "Country Returns")
+factor_file <- here::here("(1) Chinese MP Shocks", "PBOC_Factors.xlsx")
+output_dir <- here::here("(3) HetSAR", "Country Level")
 
 returns <- read_dta(file.path(data_dir, "CountryIndustryReturns.dta")) %>%
   select(-Date, -Target, -Path) %>%

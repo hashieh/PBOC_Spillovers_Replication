@@ -9,13 +9,13 @@ suppressPackageStartupMessages({
   library(robustHD)
 })
 
-here::i_am("Data/Country Industry Returns/build_country_industry_panels.R")
+here::i_am("(2) Data/Country Industry Returns/build_country_industry_panels.R")
 
-data_dir <- here::here("Data", "Country Industry Returns")
+data_dir <- here::here("(2) Data", "Country Industry Returns")
 figure_dir <- here::here("Figures")
-table4_dir <- here::here("HetSAR", "Table 4 Initial")
-factor_file <- here::here("Chinese MP Shocks", "PBOC_Factors.xlsx")
-robust_factor_file <- here::here("Chinese MP Shocks", "PBOC_Factors_NOSCBOJ.xlsx")
+table4_dir <- here::here("(3) HetSAR", "Table 4 Initial")
+factor_file <- here::here("(1) Chinese MP Shocks", "PBOC_Factors.xlsx")
+robust_factor_file <- here::here("(1) Chinese MP Shocks", "PBOC_Factors_NOSCBOJ.xlsx")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 
 returns <- read_dta(file.path(data_dir, "CountryIndustryReturns.dta")) %>%
@@ -149,10 +149,10 @@ build_panel <- function(end_year, output_dir, factors_file) {
   )
 }
 
-build_panel(2019, here::here("HetSAR", "Country Industry"), factor_file)
-build_panel(2015, here::here("HetSAR", "Country Industry (Truncated)"), factor_file)
+build_panel(2019, here::here("(3) HetSAR", "Country Industry"), factor_file)
+build_panel(2015, here::here("(3) HetSAR", "Country Industry (Truncated)"), factor_file)
 build_panel(
   2019,
-  here::here("HetSAR", "Country Industry (Robust Shock)"),
+  here::here("(3) HetSAR", "Country Industry (Robust Shock)"),
   robust_factor_file
 )

@@ -4,10 +4,10 @@ library(dplyr)
 library(readxl)
 library(here)
 
-here::i_am("Chinese MP Shocks/announcement_overlap_table.R")
+here::i_am("(1) Chinese MP Shocks/announcement_overlap_table.R")
 
-data_dir <- here("Data", "Monetary Policy Shocks")
-output_dir <- here("Chinese MP Shocks")
+data_dir <- here("(2) Data", "Monetary Policy Shocks")
+output_dir <- here("(1) Chinese MP Shocks")
 
 pboc_dates <- read.csv(
   file.path(data_dir, "ProcessedIRSSurprise.csv"),

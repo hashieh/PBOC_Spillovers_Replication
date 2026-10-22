@@ -8,7 +8,7 @@ library(here)
 here::i_am("Figure Construction/CircularNetworkPlot.R")
 
 d <- read.csv(
-  here("Data", "IO Tables", "Tables", "2019MRIO_Aggregate_NoBRHKVN.csv"),
+  here("(2) Data", "IO Tables", "Tables", "2019MRIO_Aggregate_NoBRHKVN.csv"),
   header = TRUE
 )
 

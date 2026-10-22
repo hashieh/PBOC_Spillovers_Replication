@@ -42,6 +42,7 @@ Econometrics Toolbox, Simulink, and the other MathWorks products installed on th
 - Main country-industry specification: `Country Industry/mainresults.m`
 - Robust-shock specification: `Country Industry (Robust Shock)/robusthetsar.m`
 - Truncated-sample specification: `Country Industry (Truncated)/truncatedhetsar.m`
+- Country-level specification: `Country Level/countrylevelhetsar.m`
 
 Each entry script uses relative paths, adds its own `subroutines` directory to the MATLAB path, and writes generated results to the corresponding `output` directory. Run the desired entry script from desktop MATLAB because it asks interactively for the number of bootstrap repetitions, IO-matrix year, and network direction.
 
@@ -56,8 +57,6 @@ The following project routines are bundled inside each specification's `subrouti
 - `fn_ml_Npsi_NKbeta_Nsgmsq.m`
 - `fn_varml_sandwich_Npsi_NKbeta_Nsgmsq.m`
 - `decomposition_vec_fn.m`
-- `matextract_fn.m`
-- `tausec_extract_fn.m`
 
 ## Random-number reproducibility
 

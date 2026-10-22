@@ -2,9 +2,9 @@ library(ggplot2)
 library(ggthemes)
 library(here)
 
-here::i_am("Local Projections/PPI LPs/PlotPPI.R")
+here::i_am("(4) Local Projections/PPI LPs/PlotPPI.R")
 
-data_dir <- here::here("Local Projections", "PPI LPs")
+data_dir <- here::here("(4) Local Projections", "PPI LPs")
 figure_dir <- here::here("Figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 

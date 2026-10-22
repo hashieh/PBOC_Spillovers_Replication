@@ -3,20 +3,20 @@ library(dplyr)
 library(here)
 library(R.matlab)
 
-here::i_am("Data/IO Tables/IOTablePrep.R")
+here::i_am("(2) Data/IO Tables/IOTablePrep.R")
 
 # ---- Read all 11 years (2009-2019) ----
-W1  <- read.csv(here("Data", "IO Tables", "Tables", "2009MRIO_Aggregate_NoBRHKVN.csv"))
-W2  <- read.csv(here("Data", "IO Tables", "Tables", "2010MRIO_Aggregate_NoBRHKVN.csv"))
-W3  <- read.csv(here("Data", "IO Tables", "Tables", "2011MRIO_Aggregate_NoBRHKVN.csv"))
-W4  <- read.csv(here("Data", "IO Tables", "Tables", "2012MRIO_Aggregate_NoBRHKVN.csv"))
-W5  <- read.csv(here("Data", "IO Tables", "Tables", "2013MRIO_Aggregate_NoBRHKVN.csv"))
-W6  <- read.csv(here("Data", "IO Tables", "Tables", "2014MRIO_Aggregate_NoBRHKVN.csv"))
-W7  <- read.csv(here("Data", "IO Tables", "Tables", "2015MRIO_Aggregate_NoBRHKVN.csv"))
-W8  <- read.csv(here("Data", "IO Tables", "Tables", "2016MRIO_Aggregate_NoBRHKVN.csv"))
-W9  <- read.csv(here("Data", "IO Tables", "Tables", "2017MRIO_Aggregate_NoBRHKVN.csv"))
-W10 <- read.csv(here("Data", "IO Tables", "Tables", "2018MRIO_Aggregate_NoBRHKVN.csv"))
-W11 <- read.csv(here("Data", "IO Tables", "Tables", "2019MRIO_Aggregate_NoBRHKVN.csv"))
+W1  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2009MRIO_Aggregate_NoBRHKVN.csv"))
+W2  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2010MRIO_Aggregate_NoBRHKVN.csv"))
+W3  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2011MRIO_Aggregate_NoBRHKVN.csv"))
+W4  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2012MRIO_Aggregate_NoBRHKVN.csv"))
+W5  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2013MRIO_Aggregate_NoBRHKVN.csv"))
+W6  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2014MRIO_Aggregate_NoBRHKVN.csv"))
+W7  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2015MRIO_Aggregate_NoBRHKVN.csv"))
+W8  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2016MRIO_Aggregate_NoBRHKVN.csv"))
+W9  <- read.csv(here("(2) Data", "IO Tables", "Tables", "2017MRIO_Aggregate_NoBRHKVN.csv"))
+W10 <- read.csv(here("(2) Data", "IO Tables", "Tables", "2018MRIO_Aggregate_NoBRHKVN.csv"))
+W11 <- read.csv(here("(2) Data", "IO Tables", "Tables", "2019MRIO_Aggregate_NoBRHKVN.csv"))
 
 # ---- Convert each annual table to a raw 77 x 77 numeric matrix ----
 to_raw_matrix <- function(table, year) {
@@ -68,7 +68,7 @@ if (all(abs(rowSums(W2009) - 1) < 1e-10) ||
 }
 
 # Export into correct folders for replication 
-main_dir <- here("HetSAR", "Country Industry")
+main_dir <- here("(3) HetSAR", "Country Industry")
 
 writeMat(
   file.path(main_dir, "A_IC_2009_UPSTREAM.mat"),
@@ -92,7 +92,7 @@ cat("  A_IC_AVG_UPSTREAM.mat: raw 2009-2019 arithmetic average\n")
 
 # The robust-shock run changes the monetary-policy shocks, not the IO
 # network, so it uses the same raw matrices as the main specification.
-robust_dir <- here("HetSAR", "Country Industry (Robust Shock)")
+robust_dir <- here("(3) HetSAR", "Country Industry (Robust Shock)")
 
 writeMat(
   file.path(robust_dir, "A_IC_2009_UPSTREAM.mat"),
@@ -125,7 +125,7 @@ if (all(abs(rowSums(W2015) - 1) < 1e-10) ||
   stop("A truncated-sample IO output appears to be row-normalized; expected raw values.")
 }
 
-truncated_dir <- here("HetSAR", "Country Industry (Truncated)")
+truncated_dir <- here("(3) HetSAR", "Country Industry (Truncated)")
 
 writeMat(
   file.path(truncated_dir, "A_IC_2009_UPSTREAM.mat"),

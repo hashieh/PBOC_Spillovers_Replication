@@ -10,7 +10,7 @@ library(here)
 here::i_am("Figure Construction/IntermediateGoodsVisualization.R")
 
 trade <- read_excel(
-  here("Data", "Intermediate Goods Trade", "WITS-Partner2018.xlsx"),
+  here("(2) Data", "Intermediate Goods Trade", "WITS-Partner2018.xlsx"),
   sheet = "Partner"
 )
 

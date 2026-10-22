@@ -5,9 +5,9 @@ library(ggplot2)
 library(ggthemes)
 library(here)
 
-here::i_am("Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_VIX_Global.R")
+here::i_am("(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_VIX_Global.R")
 
-data_dir <- here::here("Local Projections", "VIX and Global Factor LPs")
+data_dir <- here::here("(4) Local Projections", "VIX and Global Factor LPs")
 figure_dir <- here::here("Figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
 

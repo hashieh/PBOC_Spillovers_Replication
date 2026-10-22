@@ -3,11 +3,11 @@ rm(list = ls())
 library(here)
 library(R.matlab)
 
-here::i_am("Data/IO Tables/Country Level Collapse/CountryIOTable.R")
+here::i_am("(2) Data/IO Tables/Country Level Collapse/CountryIOTable.R")
 
 years <- 2009:2019
 input_files <- here(
-  "Data", "IO Tables", "Tables",
+  "(2) Data", "IO Tables", "Tables",
   paste0(years, "MRIO_Aggregate_NoBRHKVN.csv")
 )
 
@@ -40,7 +40,7 @@ W2009 <- collapse_to_country(annual_matrices[[1]])
 W2019 <- collapse_to_country(annual_matrices[[11]])
 Wavg <- collapse_to_country(Reduce(`+`, annual_matrices) / length(annual_matrices))
 
-output_dir <- here("HetSAR", "Country Level")
+output_dir <- here("(3) HetSAR", "Country Level")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 writeMat(file.path(output_dir, "2009MRIO.mat"), mat_var = W2009)

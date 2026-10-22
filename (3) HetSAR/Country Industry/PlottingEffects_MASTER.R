@@ -7,9 +7,9 @@ library(tidyr)
 
 rm(list = ls())
 
-here::i_am("HetSAR/Country Industry/PlottingEffects_MASTER.R")
+here::i_am("(3) HetSAR/Country Industry/PlottingEffects_MASTER.R")
 
-model_dir <- here("HetSAR", "Country Industry")
+model_dir <- here("(3) HetSAR", "Country Industry")
 input_dir <- file.path(model_dir, "output")
 figure_dir <- here("Figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)

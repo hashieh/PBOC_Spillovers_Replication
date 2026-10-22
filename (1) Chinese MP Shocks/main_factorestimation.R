@@ -1,4 +1,4 @@
-# PBOC target/path factor estimation after State Council and BOJ overlap purges
+# Main PBOC target/path factor estimation
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -7,21 +7,21 @@ suppressPackageStartupMessages({
   library(here)
   library(lubridate)
   library(openxlsx)
-  library(readxl)
   library(ggplot2)
   library(ggthemes)
 })
 
-here::i_am("Chinese MP Shocks/FactorEstimation_PurgedAnnouncements.R")
+here::i_am("(1) Chinese MP Shocks/main_factorestimation.R")
 
-data_dir <- here::here("Data", "Monetary Policy Shocks")
-output_dir <- here::here("Chinese MP Shocks")
-plot_dir <- here::here("Figures", "Diagnostics")
-dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
+data_dir <- here::here("(2) Data", "Monetary Policy Shocks")
+output_dir <- here::here("(1) Chinese MP Shocks")
+manuscript_figure_dir <- here::here("Figures")
+diagnostic_figure_dir <- here::here("Figures", "Diagnostics")
+dir.create(manuscript_figure_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(diagnostic_figure_dir, recursive = TRUE, showWarnings = FALSE)
 
 input_file <- file.path(data_dir, "ProcessedIRSSurprise.csv")
-processed_file <- file.path(data_dir, "ProcessedIRSSurprise_NOSCBOJ.csv")
-output_file <- file.path(output_dir, "PBOC_Factors_NOSCBOJ.xlsx")
+output_file <- file.path(output_dir, "PBOC_Factors.xlsx")
 
 ProcessedSurprises <- read.csv(input_file, check.names = FALSE)[, -1, drop = FALSE]
 
@@ -32,28 +32,6 @@ ProcessedSurprises <- ProcessedSurprises %>%
     !AnnouncementDate %in% as.Date(c("2011-02-18", "2011-03-18"))
   ) %>%
   arrange(AnnouncementDate)
-
-sc_dates <- read.csv(file.path(data_dir, "communique_classified.csv")) %>%
-  transmute(
-    AnnouncementDate = as.Date(communique_date),
-    meeting_type_code
-  ) %>%
-  filter(meeting_type_code %in% c(2, 3)) %>%
-  distinct(AnnouncementDate)
-
-boj_dates <- read_excel(
-  file.path(data_dir, "BOJShocks.xlsx"),
-  sheet = "BOJ_Shocks"
-) %>%
-  transmute(AnnouncementDate = as.Date(date)) %>%
-  distinct(AnnouncementDate)
-
-ProcessedSurprises <- ProcessedSurprises %>%
-  filter(!AnnouncementDate %in% sc_dates$AnnouncementDate) %>%
-  filter(!AnnouncementDate %in% boj_dates$AnnouncementDate) %>%
-  arrange(AnnouncementDate)
-
-write.csv(ProcessedSurprises, processed_file)
 
 # Cragg-Donald factor-rank test.
 ranktest <- function(X, maxrank = 2, minrank = 0, scale_cols = TRUE,
@@ -334,8 +312,8 @@ irs_plot <- ggplot(ProcessedSurprises,
   geom_col(color = "#005488", linewidth = 2, position = "identity") +
   labs(
     title = "1 Year IRS on 7-day Repo Surprises (bps)",
-    subtitle = "State Council and BOJ overlaps excluded",
-    caption = "Source: CEIC, PBOC, and Author's Construction",
+    subtitle = "All policy announcements",
+    caption = "Source: CEIC, PBOC, and Authors' Construction",
     x = "Year",
     y = "Basis Points"
   ) +
@@ -348,8 +326,8 @@ target_plot <- ggplot(PBOC_Factors,
   geom_col(color = "#005488", linewidth = 2, position = "identity") +
   labs(
     title = "Target Factor (bps)",
-    subtitle = "State Council and BOJ overlaps excluded",
-    caption = "Source: CEIC, PBOC, and Author's Construction.",
+    subtitle = "All policy announcements",
+    caption = "Source: CEIC, PBOC, and Authors' Construction.",
     x = "Year",
     y = "Basis Points"
   ) +
@@ -362,8 +340,8 @@ path_plot <- ggplot(PBOC_Factors,
   geom_col(color = "#005488", linewidth = 2, position = "identity") +
   labs(
     title = "Path Factor (bps)",
-    subtitle = "State Council and BOJ overlaps excluded",
-    caption = "Source: CEIC, PBOC, and Author's Construction.",
+    subtitle = "All policy announcements",
+    caption = "Source: CEIC, PBOC, and Authors' Construction.",
     x = "Year",
     y = "Basis Points"
   ) +
@@ -371,11 +349,11 @@ path_plot <- ggplot(PBOC_Factors,
   geom_hline(yintercept = 0, linewidth = 0.5, colour = "black") +
   scale_x_date(breaks = "2 year", date_labels = "%Y")
 
-ggsave(file.path(plot_dir, "IRS12_NOSCBOJ.png"), irs_plot,
+ggsave(file.path(diagnostic_figure_dir, "IRS12.png"), irs_plot,
        dpi = 400, width = 12, height = 6, units = "in", type = "cairo")
-ggsave(file.path(plot_dir, "Target_NOSCBOJ.png"), target_plot,
+ggsave(file.path(manuscript_figure_dir, "Figure_02a.png"), target_plot,
        dpi = 400, width = 12, height = 6, units = "in", type = "cairo")
-ggsave(file.path(plot_dir, "Path_NOSCBOJ.png"), path_plot,
+ggsave(file.path(manuscript_figure_dir, "Figure_02b.png"), path_plot,
        dpi = 400, width = 12, height = 6, units = "in", type = "cairo")
 
 workbook <- createWorkbook()
