@@ -4,7 +4,7 @@
 
 ## PBOC International Transmission
 
-**Authors:** Anirban Sanyal and Harrison Shieh | **Version:** October 2026
+**Authors:** Harrison Shieh and Anirban Sanyal | **Version:** October 2026
 
 ## 1. Scope and required order
 
