@@ -1,18 +1,23 @@
+%% 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Heterogenelous SAR Estimates for Shieh & Sanyal(2025)
-% Date: October 10, 2025
-% Authors: Anirban Sanyal and Harrison Shieh
-% The main code taken from Giovanni & Hale (2021) and customized
+% Journey to the (North, South, East, and) West: Global Spillovers of Chinese Monetary Policy
+% Heterogeneous SAR Estimation
+% Last Modified: December 19th, 2026
+% Authors: Harrison Shieh and Anirban Sanyal
+% Code modified from di Giovanni & Hale (2021)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 % Instruction for running the code
+% Run (1) and (2) from the replication file first. Those create the MP
+% shocks, the returns data, and the IO tables used in the hetsar. This will
+% NOT run if you do not do (1) and (2) first.
 % Data inputs:
-% - Balanced panel data of returns (country X sector X Time)
-% - Input - output table (across time points)
-% 
+% Balanced Panel Data Returns Generated from (2) Data
+% IO Tables cleaned in (2) Data 
+% Returns and IO tables automatically saved to proper folder. 
 % All parameters used for this analysis is collected through user prompt
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -27,14 +32,10 @@
 
 % ==================================
 % Important parameters:
-%
-% Upstream/downstream flag (Prompt)
-% IO table (Prompt)
+% Select the IO Year, Network Direction (Up or Downstream), and bootstrap
+% repetitions when prompted.
 % Standard errors: observation-level Mammen wild bootstrap
 % Decompositions: LeSage-Pace and AAK reported together
-%
-% Change number of iterations of wild bootstrap from line 74
-%
 % ==================================
 
 clear all
@@ -106,14 +107,12 @@ MM = size(dat);
 dat.industry_i = ones(MM(1),1);
 dat.date = dat.Time;
 
-% Steps for Sample Prep.
 
 Ind = unique(dat.industry_i);
 Country = unique(dat.countryISO);
 
 I = size(Ind,1);       % number of initial sectors with returns data
 N = size(Country,1);       % number of countries with returns data
-
 
 % flag = 1 for upstream and flag = 0 for downstream
 
@@ -132,13 +131,15 @@ end
 
 sample_prep;
 
-% Construct metadata labels after sample_prep.
+
 if isnan(IOY)
     IOYearLabel = 'Average';
 else
     IOYearLabel = sprintf('%d',IOY);
 end
 
+% Derive the direction label from the same flag used by sample_prep so the
+% metadata always agrees with the matrix orientation actually selected.
 if flag == 1
     NetworkDirection = 'Upstream';
 else
@@ -172,7 +173,7 @@ writetable(OptimizationDiagnostics,fullfile(dir_output,OptimizationFilename))
 DecomLabel = 'Both';
 
 % ==================================================================
-% Inference uses the original observation-level Mammen wild bootstrap.
+% Inference uses observation-level Mammen wild bootstrap.
 % Each country-month observation receives an independent draw.
 % ==================================================================
 
@@ -182,7 +183,7 @@ BootstrapLabel = 'Observation-level (original)';
 BootstrapCluster = 'None';
 BootstrapDistribution = 'Continuous Mammen (1993)';
 
-%% Original observation-level Mammen wild bootstrap
+%%  Observation-level Mammen wild bootstrap
 
 if BWild == 1
     Nrep = rep;
@@ -383,8 +384,7 @@ if BWild == 1
          avgpathindirect = [aiep;aiepse; t6; p6];
          avgpathindirect = array2table(avgpathindirect);
         
-        % aak_tshare = [net_Target*100;adeaakse; t5; p5]
-        % aak_tshare = array2table(aak_tshare)
+       
         
         targetnetworkshare_fraction = abs(aie)/(abs(aie)+abs(ade));
         t7 = targetnetworkshare_fraction/dr_Target_se;
@@ -464,8 +464,6 @@ if BWild == 1
         avgtargetindirect = [aie; aiese; t4;p4];
         avgtargetindirect = array2table(avgtargetindirect);
         
-        % aak_tshare = [net_Target*100;adeaakse; t5; p5]
-        % aak_tshare = array2table(aak_tshare)
         
         targetnetworkshare_fraction = abs(aie)/(abs(aie)+abs(ade));
         t7 = targetnetworkshare_fraction/dr_Target_se;
@@ -495,21 +493,7 @@ if BWild == 1
         end
         display(networkeffects)
 
-%        
-% 
-%         net_Target = 1 - mean(dr_Target) 
-%         sprintf('Average Network effect contribution of Target (AAK) = %0.3g',mean(net_Target))
-%         sprintf('SE of Network effect contribution of Target = %0.3g',dr_Target_se)
-%         adeaak = mean(dr_Target);
-%         adeaakse = dr_Target_se; 
-%         t5 = abs(net_Target)/adeaakse; 
-%         p5 = 2*(1-normcdf(t5)); 
-%         sprintf('Pvalue of Average Network effect of Target (AAK) = %0.3g', p5)
-%         
-%         aakdirect = [mean(decomp_vec0(:,D1,1)); std(DEC(1,:,1)); abs(mean(decomp_vec0(:,D1,1)))/std(DEC(1,:,1)); 2*(1-normcdf(abs(mean(decomp_vec0(:,D1,1)))/std(DEC(1,:,1))))] 
-%         aakdirect = array2table(aakdirect);
-%         aakindirect = [mean(decomp_vec0(:,D1+2,1)); std(DEC(3,:,1)); abs(mean(decomp_vec0(:,D1+2,1)))/std(DEC(3,:,1)); 2*(1-normcdf(abs(mean(decomp_vec0(:,D1+2,1)))/std(DEC(3,:,1))))] 
-%         aakindirect = array2table(aakindirect)
+
     else
         disp('Sorry .... this code caters max 2 shocks')
     end
@@ -527,8 +511,6 @@ if BWild == 1
     writetable(AllNetworkEffects,fullfile(dir_output,AvgNetworkEffectsFilename))
 
     % Self-describing unit-level files for the portable replication package.
-    % These retain the same headerless numeric layout used by the plots;
-    % direction, IO year, and decomposition are encoded in each filename.
     RhoUnitFilename = sprintf('Rho_%s_%s.csv', ...
         NetworkDirection,IOYearLabel);
     BetaUnitFilename = sprintf('Beta_%s_%s.csv', ...
@@ -591,7 +573,3 @@ if BWild == 1
         fullfile(dir_output,[savename '.mat']))
 
 end
-
-%end
-
-%Print out results

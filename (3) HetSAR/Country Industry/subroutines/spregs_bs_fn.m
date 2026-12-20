@@ -22,16 +22,12 @@ global ymin ymax yomit IOY I N K T y_mi_s y_m_s A_s alpha_s m_eps csR_cty ...
    year_s TAU_s dir_returns dir_wiod dir_mat dir_output rep savename
 
 % This function uses spregs_run_fn to run a bootstrap loop
-% will add the decomposition part later - once this works - just adding
-% more output  
 
 B = Nrep;  % number of bootstrap iterations
 [NJ,T]=size(eps0);  %make a change for N countries - this is J and T
 
 % This replication uses the original observation-level wild bootstrap:
 % every country-industry-month cell receives an independent Mammen draw.
-% Retain BootstrapType in the function signature for call compatibility,
-% but do not permit a monthly-clustered fallback.
 if nargin < 12 || isempty(BootstrapType)
    BootstrapType = 'ObservationLevel';
 end
@@ -109,7 +105,6 @@ for b = 1:B
         y_mat_boot = rhs0 + eps;
     end
     
-    % get unbiased if no disturbance...
     Yboot(:,:,b)=y_mat_boot;
     [~,~,dec,dec_vec,dec_int,dec_usa,~,~,eps,~,beta,rho,~,~,beta_int,beta_usa,rho_int,rho_usa] = spregs_run_fn(W,y_mat_boot,shock_mat0);
     if K == 1

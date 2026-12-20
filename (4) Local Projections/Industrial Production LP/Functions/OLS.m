@@ -1,16 +1,14 @@
 function [betahat, se, varcov, res, fstat] = OLS(Y,X, HomSked, truncation,ikern) 
-%Purpose: perfom OLS 
+%Purpose: perform OLS
 %Input: y: N by 1 dependent variable
 %Input: x: N by K independent variables
 %HomSked: homogeneous vs HAC
-%constant: boolean-- true if constant, false if no constant
 %truncation: Truncation parameter. Use rule of thumb
 %kern: kernel type. 1 for triangular and 2 for rectangular
 %Output: betahat: point estimate
 %Output: varcov: VarianceCovariance Matrix
 %Output: res: residuals 
-%Output: XBig: X matrix 
-%Output: f: fstat (only if 1st Stage) Normal t-stat for basic LP
+%Output: fstat: Squared t-statistic for the first coefficient
 
 %-------(1) Calculate Coefficients -------
 [N,k] = size(Y);

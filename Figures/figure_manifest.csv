@@ -1,34 +1,34 @@
-figure_file,semantic_figure,producer
-Figure_01a.png,Intermediate imports,Figure Construction/IntermediateGoodsVisualization.R
-Figure_01b.png,Intermediate exports,Figure Construction/IntermediateGoodsVisualization.R
-Figure_02a.png,Target factor,(1) Chinese MP Shocks/main_factorestimation.R
-Figure_02b.png,Path factor,(1) Chinese MP Shocks/main_factorestimation.R
-Figure_03.png,Upstream production network,Figure Construction/Source Assets/UpstreamChord.png
-Figure_04.png,Downstream production network,Figure Construction/Source Assets/DownstreamChord.png
-Figure_05.png,Industrial production local projection,(4) Local Projections/Industrial Production LP/PlotIndustrialProduction.R
-Figure_06.png,Upstream Target higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_07.png,Upstream Path higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_08.png,Upstream spatial spillover estimates,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_09.png,Upstream indirect Target estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_10.png,Upstream indirect Path estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_11.png,Downstream spatial spillover estimates,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_12.png,Downstream indirect Target estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_13.png,Downstream indirect Path estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_14.png,Daily VIX local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_VIX_Persistence.R
-Figure_15.png,Monthly global factor local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_GlobalFactor.R
-Figure_16.png,Japanese PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R
-Figure_17.png,South Korean PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R
-Figure_18.png,Raw country-industry returns,(2) Data/Country Industry Returns/build_country_industry_panels.R
-Figure_19.png,Winsorized country-industry returns,(2) Data/Country Industry Returns/build_country_industry_panels.R
-Figure_20.png,Downstream Target higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_21.png,Downstream Path higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_22.png,Monthly VIX local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_VIX_Global.R
-Figure_23.png,German PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R
-Figure_24.png,Upstream direct Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_25.png,Upstream direct Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_26.png,Upstream indirect Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_27.png,Upstream indirect Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_28.png,Downstream direct Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_29.png,Downstream direct Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_30.png,Downstream indirect Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
-Figure_31.png,Downstream indirect Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R
+figure_file,semantic_figure,producer,manuscript_figure
+Figure_01a.png,Intermediate imports,Figure Construction/IntermediateGoodsVisualization.R,1a
+Figure_01b.png,Intermediate exports,Figure Construction/IntermediateGoodsVisualization.R,1b
+Figure_02a.png,Target factor,(1) Chinese MP Shocks/main_factorestimation.R,2a
+Figure_02b.png,Path factor,(1) Chinese MP Shocks/main_factorestimation.R,2b
+Figure_03.png,Upstream production network,Figure Construction/Source Assets/UpstreamChord.png,3
+Figure_04.png,Downstream production network,Figure Construction/Source Assets/DownstreamChord.png,4
+Figure_05.png,Industrial production local projection,(4) Local Projections/Industrial Production LP/PlotIndustrialProduction.R,5
+Figure_06.png,Upstream Target higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,6
+Figure_07.png,Upstream Path higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,7
+Figure_08.png,Upstream spatial spillover estimates,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,8
+Figure_09.png,Upstream indirect Target estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,9
+Figure_10.png,Upstream indirect Path estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,10
+Figure_11.png,Downstream spatial spillover estimates,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,11
+Figure_12.png,Downstream indirect Target estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,12
+Figure_13.png,Downstream indirect Path estimates by country,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,13
+Figure_14.png,Daily VIX local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_VIX_Persistence.R,14
+Figure_15.png,Monthly global factor local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_GlobalFactor.R,15
+Figure_16.png,Japanese PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R,16
+Figure_17.png,South Korean PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R,17
+Figure_18.png,Raw country-industry returns,(2) Data/Country Industry Returns/build_country_industry_panels.R,A.1
+Figure_19.png,Winsorized country-industry returns,(2) Data/Country Industry Returns/build_country_industry_panels.R,A.2
+Figure_20.png,Downstream Target higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,A.3
+Figure_21.png,Downstream Path higher-order effects,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,A.4
+Figure_22.png,Monthly VIX local projection,(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_VIX_Global.R,A.5
+Figure_23.png,German PPI local projection,(4) Local Projections/PPI LPs/PlotPPI.R,A.6
+Figure_24.png,Upstream direct Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.1
+Figure_25.png,Upstream direct Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.2
+Figure_26.png,Upstream indirect Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.3
+Figure_27.png,Upstream indirect Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.4
+Figure_28.png,Downstream direct Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.5
+Figure_29.png,Downstream direct Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.6
+Figure_30.png,Downstream indirect Target distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.7
+Figure_31.png,Downstream indirect Path distribution,(3) HetSAR/Country Industry/PlottingEffects_MASTER.R,B.8

@@ -6,16 +6,16 @@ function beta_lim = bootstrap_se(res,betahat,M,xp,HomSked, truncation,ikern,type
 %
 % Input:
 % res: Residual from original regression
-% betahat: Estimated beta from origibal regression
+% betahat: Estimated beta from original regression
 % M: Number of bootstrap iterations
-% xp: exogeneous regressors
+% xp: exogenous regressors
 % (HomSked, truncation,ikern): input drawn from original regression
 % type: "normal" for simple non-parametric bootstrap and "other" for Wild
 % bootstrap
 %
 % Output:
-% beta_lim: (Order Number of regressors X 2) contains upper and lower limit
-% of CI of betahat based on choice of alpha
+% beta_lim: 2 x K matrix of confidence interval bounds (K regressors),
+%           with lower bounds in row 1 and upper bounds in row 2.
 % -------------------------------------------------------------------------
 
     N = size(res);

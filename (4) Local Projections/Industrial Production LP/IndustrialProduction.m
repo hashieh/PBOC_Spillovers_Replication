@@ -1,11 +1,9 @@
 
-%              Local Projection w/ IRFs Function
+%              Local Projections w/ IRFs Function
 %
 % Contents:      -Single and Two Stage LP
 %                       -Two Stage LP w/ HAC First Stage F-Stat
 %                       -IRFs
-% To Do:            - Add FEVD
-%                       - Add Wild Bootstrap SE
 % Authors:       Harrison Shieh and Anirban Sanyal
 % Works Cited:  Stock and Watson (2018) Replication Files; Some code
 %               modified from their files.
@@ -15,6 +13,7 @@
 %
 % Outcome variable: Industrial production.
 % IP is divided by 100 before estimation and accumulated across horizons.
+% For replication, we only use single stage w/ HAC errors.
 % ----------------------------------------------------------------------- %
 
 %% -----  Preliminaries ---.
@@ -82,7 +81,6 @@ lnOil = tbl.lnOil
 % Clear temporary variables
 clear opts tbl
 
-% Doing Work
 
 % -----  Set Date ---
 %This is only for indexing, does not have to line up if you have
@@ -108,10 +106,7 @@ h = 11;
 nlag = 6;
 TSLS = false;
 
-% Empirical SD of the shocks over the exact 132-observation sample.
-% Exported alongside the IRFs (as 'shock_sd') so the R plotting script can
-% rescale the raw per-1pp responses to per-1-SD-shock responses without
-% needing separate data access or risking a different sample window.
+% Empirical SD of the shocks over the exact observation sample.
 Target_SD = std(Target);
 Path_SD = std(Path);
 

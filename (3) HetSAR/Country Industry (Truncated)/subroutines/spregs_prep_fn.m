@@ -10,14 +10,9 @@ function [W,y_mat,shock_mat,y_vec,shock_vec,csR_sec,csR_cty] = spregs_prep_fn(sh
 %
 % This file prepares data for spatial regressions:
 %
-%  - Reads in a matrix or of shocks, where the MP shocks is always the 
-%    first column if there are multiple shocks.
+%  - Reads in a matrix of shocks
 %
-%  - Define the weighting matrix to either define include TAU or not: 0/1
-%    dummy in the sector term of functino (dum_tauW).
-%
-%  - Cleans returns, shocks and IO + TAU matrices to avoid collinearity in
-%    the weighting matrix.
+%  - Define the weighting matrix 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 global ymin ymax yomit IOY I N K T y_mi_s x_usd_y_miA_w_s usd_y_miA_w_s y_mA_w_s A_s alpha_s m_eps csR_cty ...
@@ -25,28 +20,11 @@ global ymin ymax yomit IOY I N K T y_mi_s x_usd_y_miA_w_s usd_y_miA_w_s y_mA_w_s
 
 %% Define weighting matrix before cleaning and normalization
 
-% Note: no need to tranpose IO (A_s) to get a_ji, since supplier is column 
-% vector and we use row vector. Similarly TAU doesn't need to be transposed
-% either.
-
-% if tau_W == 0
-%    W = A_s*diag(alpha_s);
-% else
-%    W = (A_s.*TAU_s)*diag(alpha_s);
-% end
-
 
  W = A_s;
- %W_aut2 = IO_aut2;
- %W_aut3 = IO_aut3;
+
 %% Deal with missing values in returns data
 
-% Create matrices for regressions and eliminate missing values for
-% industries -- will collect row indices to extract from W matrix as well
-% and create couple of vectors to keep track of which sectors (countries
-% are dropped)
-
-% for T7 change here %
 y_mat = (reshape(y_mi_s,T,N*I))';
 %
 yM_mat = (reshape(y_mA_w_s,T,N*I))';

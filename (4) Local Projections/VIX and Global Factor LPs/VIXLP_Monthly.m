@@ -1,11 +1,9 @@
 
-%              Local Projection w/ IRFs Function
+%              Local Projections w/ IRFs Function
 %
 % Contents:      -Single and Two Stage LP
 %                       -Two Stage LP w/ HAC First Stage F-Stat
 %                       -IRFs
-% To Do:            - Add FEVD
-%                       - Add Wild Bootstrap SE
 % Authors:       Harrison Shieh and Anirban Sanyal
 % Works Cited:  Stock and Watson (2018) Replication Files; Some code
 %               modified from their files.
@@ -13,22 +11,11 @@
 % All errors are ours alone
 % ----------------------------------------------------------------------- %
 %
-% VARIANT: Monthly VIX local projection, mirroring the controls/sample used
-% in LP_Analysis_Monthly_VIX_Global.R (VIX-only, per instruction -- that R
-% file also covers global_factor_updated, but this script deliberately does
-% not, matching what was asked for here).
-%
-% Outcome: vix_monthly_avg (VIX, monthly average level -- not
-% differenced/cumulated, delY=0, same treatment R gives it via
-% cumulative=FALSE).
-% Shock: Target and Path (PBOC), one at a time, contemporaneous.
-% Controls (matching R's lagged_controls = c(other_shock, "us_target",
-% "us_path"), with lags of the outcome and of the active shock itself added
-% automatically by R's lp_wild whenever p>0): lags 1..6 of the FULL system
-% [VIX, Target, Path, USTarget, USPath]. No contemporaneous controls (R's
-% `controls` argument is NULL).
-% No robust/NOSCBOJ toggle here -- monthly_vix_global_pboc.csv does not
-% carry a Target_robust/Path_robust variant, unlike RealSide.xlsx.
+% Monthly VIX local projection.
+% Outcome: monthly average VIX level; responses are not cumulated.
+% Target and Path are estimated separately with six lags of the full
+% system [VIX, Target, Path, USTarget, USPath].
+% For replication, we only use single stage w/ HAC errors.
 % ----------------------------------------------------------------------- %
 
 %% -----  Preliminaries ---.
@@ -55,10 +42,7 @@ opts = detectImportOptions(data_file);
 opts = setvartype(opts, 'date', 'datetime');
 tbl = readtable(data_file, opts);
 
-% Restrict to 2009:1 - 2019:12 (132 monthly obs), matching the sample filter
-% in LP_Analysis_Monthly_VIX_Global.R:
-%   df <- df[df$date >= as.Date("2009-01-01") & df$date <= as.Date("2019-12-01"), ]
-%   stopifnot(nrow(df) == 132)
+% Restrict to January 2009 - December 2019 (132 monthly observations).
 tbl = tbl(tbl.date >= datetime(2009,1,1) & tbl.date <= datetime(2019,12,1), :);
 tbl = sortrows(tbl, 'date');
 assert(height(tbl) == 132, 'Expected 132 monthly observations after date filter, got %d.', height(tbl));
@@ -71,18 +55,14 @@ USPath = tbl.us_path;
 Target = tbl.pboc_target;
 Path = tbl.pboc_path;
 
-% Empirical SD of each shock series, computed once over the exact 132-obs
-% 2009-2019 estimation sample (same Target/Path used as regressors below).
-% Exported alongside the IRFs (as 'shock_sd') so the R plotting script can
-% rescale the raw per-1pp responses to per-1-SD-shock responses without
-% needing separate data access.
+% Empirical SD of the shocks over the exact observation sample.
+% The R plotting script uses shock_sd to scale IRFs to one-SD shocks.
 Target_SD = std(Target);
 Path_SD = std(Path);
 
 % Clear temporary variables
 clear opts tbl
 
-% Doing Work
 
 % -----  Set Date ---
 %This is only for indexing, does not have to line up if you have
@@ -98,7 +78,7 @@ clear opts tbl
 % Select number of lags, nlag
 % Set homoskedastic or heteroskedastic errors (TRUE for homosked, FALSE
 % otherwise)
-% Set truncation parameter. Use rule of thumb, m = 0.75T^(1/3), where T is
+% Set truncation parameter, m = (0.75*T)^(1/3), where T is
 % height(Y), or the number of observations.
 % Kernel type -- default to triangular (1). Set (2) if you want rectangular
 % Two Stage LP or Simple LP
@@ -115,17 +95,11 @@ z = Target;
 %Shock Variable
 x = Target;
 %Observables
-% VIX is the outcome of interest; Target/Path/USTarget/USPath are the R
-% script's lagged-control set (own lags of outcome and shock are added
-% automatically by both R's lp_wild and MATLAB's lag-of-full-system xcontrol
-% loop below).
+% VIX is the outcome; Target, Path, USTarget, and USPath enter the lagged-control system.
 y = [VIX Target Path USTarget USPath];
 %Exog Only for DF Calculation
 [a k] = size([Target Path]);
-%Observables Difference Indicator (0 for levels, 1 for first diff)
-%Set 0 for variables you have already kept as levels and 1 for variables
-%that are set as first differenced. R's cumulative = FALSE for this
-%regression -> no cumulation, so every column is 0 here.
+% 0 for level responses, 1 for cumulative responses. VIX responses are not cumulated.
 delY = [0 0 0 0 0];
 
 
@@ -156,13 +130,7 @@ ikern = 1;
 
 M = 1; % Bootstrap iterations
 type = "normal"; % For simple non-parametric bootstrap
-% alpha = 0.05 -> tcrit = tinv(alpha,df) has magnitude tinv(1-alpha,df), so
-% the resulting band is (1-2*alpha) = 90% two-sided, matching R's
-% ci_level <- 0.90. (Recall alpha=0.10 gives an 80% band in this same
-% tinv(alpha,df) convention -- see RealSide_LP.m / RealSide_LP_PMIGeneral.m
-% for that case.) R's bands are wild-bootstrap, not parametric HAC, so exact
-% numerical agreement isn't expected -- only the confidence LEVEL is matched
-% here, per established precedent elsewhere in this project.
+% alpha = 0.05 gives a nominal 90% two-sided HAC confidence interval.
 alpha = 0.05;
 se_type = 1;
 
@@ -202,7 +170,7 @@ x = Path;
 y = [VIX Target Path USTarget USPath];
 %Exog Only for DF Calculation
 [a k] = size([Path Target]);
-%Observables Difference Indicator (0 for levels, 1 for first diff)
+% 0 for level responses, 1 for cumulative responses. VIX responses are not cumulated.
 delY = [0 0 0 0 0];
 
 
@@ -244,9 +212,9 @@ title('Persistence of Path Shock on Monthly VIX','FontSize', 16);
 xlim([1 (h+1)]);
 
 %% ----- Export IRF results for R/ggplot -----
-% Long-format table matching the "Required columns" documented at the top of
-% PPI_Growth_IRF_Template.R: horizon, beta, lower, upper, shock. horizon is
-% 0-indexed (0 = same-period response, ... , h = h periods post-shock).
+% Long-format table used by LP_Analysis_Monthly_VIX_Global.R:
+% horizon, shock, beta, lower, upper, and shock_sd.
+% Horizons are zero-indexed months (0 = same-period response).
 horizon_out = (0:h)';
 
 export_tbl = table( ...

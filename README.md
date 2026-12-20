@@ -2,7 +2,9 @@
 
 **Authors:** Harrison Shieh and Anirban Sanyal
 
-**Replication-package version:** October 2026 release candidate
+**Replication-package version:** December 2026 for the European Economic Review
+
+**Github Repo**: <https://github.com/hashieh/PBOC_Spillovers_Replication>
 
 ## Overview
 
@@ -63,7 +65,7 @@ The validated environment is MATLAB R2026a Update 2 on Apple silicon. The HetSAR
 - Optimization Toolbox
 - Statistics and Machine Learning Toolbox
 
-The local-projection scripts use bundled helper routines and standard MATLAB functionality. No third-party MATLAB packages are required.
+The local-projection scripts use bundled helper routines and standard MATLAB functionality; also requires the Statistics and Machine Learning Toolbox.
 
 ### Controlled Randomness
 
@@ -86,7 +88,9 @@ The observation-level Mammen wild bootstrap sets MATLAB's random-number seed to 
 | `(3) HetSAR/Country Level` | Runs the 11-country aggregation |
 | `(4) Local Projections` | Runs the industrial-production, VIX/global-factor, and producer-price local projections and plots |
 | `Figure Construction` | Produces the non-model reference figures and stores the frozen chord-diagram assets |
-| `Figures` | Receives generated manuscript figures; `figure_manifest.csv` maps figures to their producing scripts |
+| `Figures` | Receives generated figures; `figure_manifest.csv` maps their generated filenames to manuscript figure numbers and producing scripts or source assets |
+
+The plotting scripts retain their original generated filenames. In `Figures/figure_manifest.csv`, `figure_file` identifies the generated filename, while `manuscript_figure` identifies the figure number in the paper or its supplemental appendix. Figures 1a–17 retain their original numbering. Generated files `Figure_18.png`–`Figure_23.png` correspond to Appendix A Figures A.1–A.6; generated files `Figure_24.png`–`Figure_31.png` correspond to Supplemental Appendix B Figures B.1–B.8. The corresponding manuscript artwork files are named `Figure_A1.png`–`Figure_A6.png` and `Figure_B1.png`–`Figure_B8.png`, respectively. Use this mapping when comparing the replication outputs with the paper; the replication scripts do not need to be renamed or edited.
 
 The direction/year-specific HetSAR CSV files are the canonical estimation results. The single MAT result file in each HetSAR `output` directory is overwritten by later runs, while the CSV filenames preserve the network direction, IO year, and decomposition.
 
@@ -110,7 +114,7 @@ Rscript "(1) Chinese MP Shocks/FactorEstimation_PurgedAnnouncements.R"
 
 `announcement_overlap_table.R` writes `(1) Chinese MP Shocks/AnnouncementOverlapTable.csv`.
 
-`FactorEstimation_PurgedAnnouncements.R` excludes overlapping State Council/Politburo and Bank of Japan announcements and writes:
+`FactorEstimation_PurgedAnnouncements.R` excludes overlapping State Council and Bank of Japan announcements and writes:
 
 - `(2) Data/Monetary Policy Shocks/ProcessedIRSSurprise_NOSCBOJ.csv`
 - `(1) Chinese MP Shocks/PBOC_Factors_NOSCBOJ.xlsx`
@@ -139,7 +143,7 @@ Rscript "(2) Data/Country Returns/BalancePanelCountryLevel.R"
 - Annualizes returns once as `12 * 100`.
 - Residualizes returns after the sample-specific merge and transformations.
 
-It writes the Table 4 input, the three country-industry balanced panels, and Figures 18 and 19. `BalancePanelCountryLevel.R` writes `(3) HetSAR/Country Level/CountryBalancePanel.csv`.
+It writes the Table 4 input, the three country-industry balanced panels, and `Figure_18.png` and `Figure_19.png` (Appendix A Figures A.1 and A.2). `BalancePanelCountryLevel.R` writes `(3) HetSAR/Country Level/CountryBalancePanel.csv`.
 
 For Figures 1a and 1b, run:
 
@@ -147,7 +151,7 @@ For Figures 1a and 1b, run:
 Rscript "Figure Construction/IntermediateGoodsVisualization.R"
 ```
 
-Figures 3 and 4 are the frozen chord diagrams in `Figure Construction/Source Assets`. `CircularNetworkPlot.R` creates diagnostic reconstructions in `Figures/Diagnostics`, not the final manuscript versions.
+Figures 3 and 4 are the frozen chord diagrams in `Figure Construction/Source Assets`. `CircularNetworkPlot.R` creates reconstructions in `Figures/Diagnostics`, not the final manuscript versions. 
 
 ### Stage 3: Run the Initial Regression and HetSAR Specifications
 
@@ -183,11 +187,11 @@ After all six main country-industry runs are complete, run:
 Rscript "(3) HetSAR/Country Industry/PlottingEffects_MASTER.R"
 ```
 
-This reads the 2019 upstream and downstream main-result CSVs and writes Figures 6–13, 20–21, and 24–31. The robustness and country-level specifications produce result files but no separate manuscript figures.
+This reads the 2019 upstream and downstream main-result CSVs and writes `Figure_06.png`–`Figure_13.png` (Figures 6–13), `Figure_20.png`–`Figure_21.png` (Appendix A Figures A.3–A.4), and `Figure_24.png`–`Figure_31.png` (Supplemental Appendix B Figures B.1–B.8). The robustness and country-level specifications produce result files but no separate manuscript figures.
 
 ### Stage 4: Run the Local Projections and Plots
 
-Each block follows the same sequence: first run the MATLAB estimator, then run its R plotting script. MATLAB writes IRF CSV files beside the input data; R writes figures with 90-percent confidence bands to `Figures`.
+Each block follows the same sequence: first run the MATLAB estimator, then run its R plotting script. MATLAB writes IRF CSV files beside the input data; R writes figures with 90-percent confidence bands to `Figures`. Local projections will use the shocks generated in Stage 1 and 2, which do not need to be re-run. 
 
 #### Industrial Production
 
@@ -215,7 +219,7 @@ Rscript "(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_Glo
 Rscript "(4) Local Projections/VIX and Global Factor LPs/LP_Analysis_Monthly_VIX_Global.R"
 ```
 
-Outputs: Figures 14, 15, and 22.
+Outputs: Figures 14 and 15, plus `Figure_22.png` (Appendix A Figure A.5).
 
 #### Producer Prices
 
@@ -225,7 +229,7 @@ Run `(4) Local Projections/PPI LPs/PPI.m`, followed by:
 Rscript "(4) Local Projections/PPI LPs/PlotPPI.R"
 ```
 
-The MATLAB script estimates Japan, South Korea, and Germany. Outputs: Figures 16, 17, and 23.
+The MATLAB script estimates Japan, South Korea, and Germany. Outputs: Figures 16 and 17, plus `Figure_23.png` (Appendix A Figure A.6).
 
 ## Expected Outputs and Validation Checks
 
@@ -235,7 +239,7 @@ After a complete run, verify that:
 - The required MAT files and balanced panels exist in the four HetSAR specification directories.
 - Each HetSAR `output` directory contains six direction/year sets of `AvgRho`, `AvgBeta`, `AvgNetworkEffects`, and optimization-diagnostics CSVs.
 - The main country-industry output contains the 2019 unit-level Rho, AAK/LeSage direct and indirect, and higher-order impact-estimate CSVs used by the plotter.
-- Every expected figure listed in `Figures/figure_manifest.csv` exists.
+- Verify the generated files using the `figure_file` column in `Figures/figure_manifest.csv` and compare them with the corresponding `manuscript_figure`. For Figures 3 and 4, verify the frozen source assets listed in the `producer` column.
 - The local-projection IRF CSVs and corresponding PNGs have timestamps later than the MATLAB and R scripts that produced them.
 
 ### Country-Industry Ordering in Raw HetSAR Results
@@ -268,4 +272,4 @@ The country-level specification has 11 units in the same country order and no in
 ## References and Additional Documentation
 
 - The manuscript contains the complete citations for ADB MRIOT, Bloomberg, CEIC, WITS, the monetary-policy factors, and the econometric methods.
-- `Figures/figure_manifest.csv` maps manuscript figure numbers to producing scripts and source assets.
+- `Figures/figure_manifest.csv` maps generated figure filenames to manuscript figure numbers, producing scripts, and source assets.

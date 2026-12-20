@@ -1,24 +1,14 @@
 function [irf_lp_est,irf_lp_se, irf_lp_smpl,irf_mat_L,irf_mat_U] = LP_Function(calvec, y, delY, TSLS, HomSked, constant, truncation, ikern, h, xreg, zreg,M,type,alpha,se_type) 
 
 % -----------------------------------------------------------------------------------------
-% This is Local project tion code.
+% Local projection code.
 %
 % Input variables:
-% calvec: 
-% y:
-% delY:
-% TSLS:
-% HomSked:
-% constant:
-% truncation:
-% ikern:
-% h:
-% xreg:
-% zreg:
 % M: Number of bootstrap iteration
 % type: "normal" for non-parametric bootstrap and any value for
 % Wildbootstrap
-% alpha: Type-II error (1-confidence level)
+% alpha: Tail probability for parametric confidence intervals (0.05 gives a nominal 90% interval);
+%        total tail probability for bootstrap confidence intervals.
 % se_type: = 1 for Exact SE estimates; = 2 for bootstrap SE
 %
 % Output of the function:

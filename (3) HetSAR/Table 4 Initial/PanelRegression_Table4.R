@@ -1,11 +1,22 @@
+
+##### Journey to the (North, South, East, and) West: Global Spillovers of Chinese Monetary Policy
+##### Authors: Harrison Shieh and Anirban Sanyal 
+##### Table 4 Replication File 
+##### Last Modified: December 19th, 2026 
+
+
+##### Instructions ##### 
+#     First, run the creation files for the Chinese MP shocks found in (1) and the returns data in (2) per readme.
+#     Table 4 runs all require Country Industry returns and the estimated Chinese MP Factors 
+#     This program handles the shock standardization 
+
+
 library(dplyr)
 library(purrr)
 library(rlang)
 library(stargazer)
 library(tidyr)
 library(stringr)
-
-
 # Data I/O and time handling
 library(readxl)
 library(here)
@@ -19,9 +30,10 @@ library(ggplot2)
 library(ggthemes)
 rm(list = ls())
 
+#Set root for replication 
 here::i_am("(3) HetSAR/Table 4 Initial/PanelRegression_Table4.R")
 
-#Import in Returns Data
+#Import in Returns Data (File generated in (2) Data)
 returns <- read.csv(
   here("(3) HetSAR", "Table 4 Initial", "CountryIndustryReturns_Full_Win99.csv"),
   header = TRUE
@@ -32,20 +44,17 @@ dim(returns)
 #Annualize
 returns$returnwin99 = returns$returnwin99*12*100
 tt = unique(data.frame(Country = returns$Country,Ind = returns$Industry))
-
-#Change Date 
-
 returns$Return = returns$returnwin99
 
 
-#Drop what I don't need
+#Drop what we don't need
 drop <- c("returnwin99", "Index", "PolicyShock", "NEER", "REER", "dlVIX", "gfc")
 
 returns <- returns %>%
   select(-any_of(drop))
 
 
-
+#Import in Chinese MP Shocks after running (1), per readme. 
 newfactors = read_excel(
   here("(1) Chinese MP Shocks", "PBOC_Factors.xlsx"),
   sheet = "Monthly_Factors"
@@ -54,8 +63,6 @@ newfactors <- newfactors %>%
   mutate(Date = as.Date(Date)) %>%
   filter(Date >= as.Date("2009-01-01"), Date <= as.Date("2019-12-01"))
 
-
-#Check dates
 returns$Date <- as.Date(returns$DD)
 
 t1 <- returns %>%
@@ -65,11 +72,8 @@ t1 <- returns %>%
     Path_SD   = Path   / sd(Path)
   )
 
-#Check
-
 
 ### Initial Non-Spatial Regression ### 
-
 
 ## Set up bootstrap function for panel since Target/Path are constructed 
 
@@ -226,7 +230,7 @@ res_pool <- boot_plm(
 )
 
 spec2 <- Return ~ Target_SD + Path_SD + dlNEER + VIX + Shadow + PolicyRate + factor(CountryID)
-## Country fixed effects (absorb countryID)
+## Country fixed effects 
 res_cfe <- boot_plm(
   formula = spec2,
   data    = t1,
@@ -239,7 +243,7 @@ res_cfe <- boot_plm(
 )
 spec3 <- Return ~ Target_SD + Path_SD + dlNEER + VIX + Shadow + PolicyRate 
 
-## Country-industry fixed effects (absorb ci)
+## Country-industry fixed effects 
 res_cife <- boot_plm(
   formula = spec3,
   data    = t1,

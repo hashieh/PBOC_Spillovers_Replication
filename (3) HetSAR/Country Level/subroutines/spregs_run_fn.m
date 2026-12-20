@@ -2,8 +2,6 @@
 
 function [results,results_eye,decomp,decomp_vec,decomp_int,decomp_usa,total,total_vec,eps,a_x,beta,rho,consta,rhs,beta_int,beta_usa,rho_int,rho_usa,beta_se,rho_se,Indirecteffect_se,directeffect_se] = spregs_run_fn(W,y_mat,shock_mat,UseMultiStart)
 
-% y_mat = y_mat0;
-% shock_mat = shock_mat0;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Date: April 2020
 % Authors: Julian di Giovanni and Galina Hale
@@ -37,7 +35,6 @@ ssh = size(shock_mat,3);
 
 a_x = ones(size(W,1),T,(1+ssh));
 a_x(:, :, 2:end) = shock_mat; 
-% a_x(:,:, 1) = repmat(yearvec,1,size(W,1))';   % this line adds annual trend
 if UseMultiStart
     RandomSeed = 1234;
     NumberRandomStarts = 10;
@@ -101,16 +98,12 @@ sigmasq = results.m_theta(:,end);
 
 [decomp,decomp_vec,total,total_vec] = decomposition_vec_fn(beta,rho,W);
 
-% Asymptotic inference is intentionally disabled in mainresults.m. Preserve
-% these outputs as empty values for compatibility with the function's
-% existing output signature; inference is obtained from the wild bootstrap.
 beta_se = [];
 rho_se = [];
 Indirecteffect_se = [];
 directeffect_se = [];
 
-% Tells us what is the index to take average of all country-sectors but USA
-% (In JK07 recty=619), N is last country (USA)
+
 
 recty = size(W,2) -  sum(csR_cty==N) - 1;         
 rho_int = mean(rho(1:recty));
